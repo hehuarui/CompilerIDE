@@ -1,0 +1,13 @@
+# 测试SLR(1)冲突检测的文法
+# 这是一个经典的"悬空else"问题文法，会产生移进-归约冲突
+
+# 简化的if-else文法（会产生移进-归约冲突）
+stmt -> if expr then stmt | if expr then stmt else stmt | other
+expr -> id
+
+# 说明：
+# 当分析器处于状态包含以下项目时：
+#   stmt -> if expr then stmt •
+#   stmt -> if expr then stmt • else stmt
+# 遇到 else 时，既可以归约（按第一条产生式），也可以移进（继续匹配else）
+# 这就是经典的移进-归约冲突

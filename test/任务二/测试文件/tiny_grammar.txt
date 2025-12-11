@@ -1,0 +1,33 @@
+# TINY语言文法定义
+# 第一个非终结符为开始符号
+# #表示空串
+
+program -> stmt_sequence
+
+stmt_sequence -> stmt_sequence ; statement | statement
+
+statement -> if_stmt | repeat_stmt | assign_stmt | read_stmt | write_stmt
+
+if_stmt -> if exp then stmt_sequence end | if exp then stmt_sequence else stmt_sequence end
+
+repeat_stmt -> repeat stmt_sequence until exp
+
+assign_stmt -> ID := exp
+
+read_stmt -> read ID
+
+write_stmt -> write exp
+
+exp -> simple_exp comparison_op simple_exp | simple_exp
+
+comparison_op -> < | > | = | <= | <> | >=
+
+simple_exp -> simple_exp addop term | term
+
+addop -> + | -
+
+term -> term mulop factor | factor
+
+mulop -> * | / | % | ^
+
+factor -> ( exp ) | NUM | ID

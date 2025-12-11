@@ -1,0 +1,44 @@
+# TINY语言词法定义
+# 格式说明：
+# - 以_开头的名称表示需要生成DFA
+# - 名称中的数字为单词编码
+
+# 基础定义
+digit=[0-9]
+letter=[a-zA-Z]
+
+# 关键字 (编码 1-8) - 不区分大小写
+_if1=if
+_then2=then
+_else3=else
+_end4=end
+_repeat5=repeat
+_until6=until
+_read7=read
+_write8=write
+
+# 标识符 (编码 100)
+# identifier = letter(letter|digit)*
+_ID100=letter(letter|digit)*
+
+# 数字 (编码 101)
+# number = digit+
+_NUM101=digit+
+
+# 运算符和分隔符 (编码 200-215)
+_PLUS200=\+
+_MINUS201=-
+_TIMES202=\*
+_DIVIDE203=/
+_MOD204=%
+_POWER205=\^
+_LT206=<
+_NE207=<>
+_LE208=<=
+_GE209=>=
+_GT210=>
+_EQ211==
+_ASSIGN212=:=
+_SEMI213=;
+_LPAREN214=\(
+_RPAREN215=\)

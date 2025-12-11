@@ -1,0 +1,52 @@
+# Mini-C语言词法定义
+# 格式说明：
+# - 以_开头的名称表示需要生成DFA
+# - 名称中的数字为单词编码
+
+# 基础定义
+digit=[0-9]
+letter=[a-zA-Z]
+
+# 关键字 (编码 1-12)
+_if1=if
+_else2=else
+_int3=int
+_float4=float
+_real5=real
+_return6=return
+_void7=void
+_while8=while
+_for9=for
+
+# 标识符 (编码 100)
+# ID = (_|letter)(_|letter|digit)*
+_ID100=(_|letter)(_|letter|digit)*
+
+# 数字 (编码 101)
+# NUM = digit+(.digit+)?
+_NUM101=digit+(\.digit+)?
+
+# 运算符和分隔符 (编码 200-230)
+_PLUS200=\+
+_MINUS201=-
+_TIMES202=\*
+_DIVIDE203=/
+_MOD204=%
+_POWER205=\^
+_LT206=<
+_LE207=<=
+_GT208=>
+_GE209=>=
+_EQ210===
+_NE211=!=
+_ASSIGN212=\=
+_SEMI213=;
+_COMMA214=,
+_INC215=\+\+
+_DEC216=--
+_LPAREN217=\(
+_RPAREN218=\)
+_LBRACKET219=\[
+_RBRACKET220=\]
+_LBRACE221=\{
+_RBRACE222=\}

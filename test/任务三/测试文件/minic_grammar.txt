@@ -1,0 +1,69 @@
+# Mini-C语言文法定义
+# 第一个非终结符为开始符号
+# #表示空串
+
+program -> definition_list
+
+definition_list -> definition_list definition | definition
+
+definition -> variable_definition | function_definition
+
+variable_definition -> type_indicator ID ; | type_indicator ID [ NUM ] ;
+
+type_indicator -> int | float | real | void
+
+function_definition -> type_indicator ID ( parameters ) compound_stmt
+
+parameters -> parameter_list | void
+
+parameter_list -> parameter_list , parameter | parameter
+
+parameter -> type_indicator ID | type_indicator ID [ ]
+
+compound_stmt -> { local_definitions statement_list }
+
+local_definitions -> local_definitions variable_definition | #
+
+statement_list -> statement_list statement | #
+
+statement -> expression_stmt | compound_stmt | condition_stmt | while_stmt | for_stmt | return_stmt
+
+expression_stmt -> expression ; | ;
+
+condition_stmt -> if ( expression ) statement | if ( expression ) statement else statement
+
+while_stmt -> while ( expression ) statement
+
+for_stmt -> for ( for_init ; expression ; for_update ) statement
+
+for_init -> expression | variable_definition | #
+
+for_update -> expression_list | #
+
+expression_list -> expression_list , expression | expression
+
+return_stmt -> return ; | return expression ;
+
+expression -> variable = expression | simple_expression
+
+variable -> ID | ID [ expression ]
+
+simple_expression -> additive_expression relop additive_expression | additive_expression
+
+relop -> <= | < | > | >= | == | !=
+
+additive_expression -> additive_expression addop term | term
+
+addop -> + | -
+
+term -> term mulop factor | factor
+
+mulop -> * | / | % | ^
+
+factor -> ( expression ) | variable | call | NUM | ++ variable | -- variable
+
+call -> ID ( arguments )
+
+arguments -> argument_list | #
+
+argument_list -> argument_list , expression | expression

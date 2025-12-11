@@ -1,0 +1,74 @@
+{ TINY语言测试程序 }
+{ 覆盖所有关键字、运算符和语句类型 }
+
+{ 测试read语句 - 读取输入 }
+read x;
+read y;
+
+{ 测试if-then-end语句 }
+if x > 0 then
+  result := x
+end;
+
+{ 测试if-then-else-end语句 }
+if x < y then
+  max := y
+else
+  max := x
+end;
+
+{ 测试repeat-until语句 }
+{ 计算阶乘 }
+fact := 1;
+n := x;
+repeat
+  fact := fact * n;
+  n := n - 1
+until n = 0;
+
+{ 测试所有比较运算符 }
+{ < > = <= >= <> }
+if x < y then
+  a := 1
+end;
+
+if x > y then
+  b := 2
+end;
+
+if x = y then
+  c := 3
+end;
+
+if x <= y then
+  d := 4
+end;
+
+if x >= y then
+  e := 5
+end;
+
+if x <> y then
+  f := 6
+end;
+
+{ 测试所有算术运算符 }
+{ + - * / % ^ }
+sum := x + y;
+diff := x - y;
+prod := x * y;
+quot := x / y;
+rem := x % y;
+power := x ^ y;
+
+{ 测试括号表达式 }
+result := (x + y) * (x - y);
+
+{ 测试复杂表达式 }
+complex := ((a + b) * c - d) / (e + f);
+
+{ 测试write语句 - 输出结果 }
+write fact;
+write max;
+write sum;
+write result
